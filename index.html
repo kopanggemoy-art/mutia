@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khusus Buat Mutia ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif, cursive;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #feada6 100%);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(5px);
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .flower-header {
+            font-size: 50px;
+            margin-bottom: 10px;
+            animation: pulse 1.5s infinite;
+        }
+
+        h1 {
+            color: #ff4b2b;
+            font-size: 22px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            min-height: 50px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-yes {
+            background-color: #ff416c;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 65, 108, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            background-color: #ff4b2b;
+        }
+
+        .btn-no {
+            background-color: #a8a8a8;
+            color: white;
+            position: absolute;
+            transition: all 0.1s ease;
+        }
+
+        /* Pesan saat berhasil */
+        .success-message {
+            display: none;
+        }
+
+        .success-message h2 {
+            color: #ff416c;
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        .success-message p {
+            color: #555;
+            font-size: 18px;
+        }
+
+        /* Bunga Berjatuhan (Animasi Background) */
+        .flower {
+            position: absolute;
+            top: -10%;
+            font-size: 24px;
+            user-select: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="card">
+        <div class="flower-header">🌸💐🌹</div>
+        <h1 id="question">
+            Hai Mutia sayangku cintaku cantiku kesayanganku mau jadi pacar aku ga???? 🌹✨
+        </h1>
+
+        <div class="btn-group" id="btnGroup">
+            <button class="btn-yes" id="btnYes" onclick="terima()">Mau! ❤️</button>
+            <button class="btn-no" id="btnNo" onmouseover="kabur()" onclick="kabur()">Enggak 😜</button>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            <h2>Yeay! Makasih Mutia Sayang! 💖🥰</h2>
+            <p>Aku janji bakal bikin kamu bahagia terus! 🌹✨</p>
+            <div style="font-size: 60px; margin-top: 15px;">💐👩‍❤️‍👨💐</div>
+        </div>
+    </div>
+
+    <script>
+        // Set tombol No di posisi awal sebelah tombol Yes
+        const btnNo = document.getElementById('btnNo');
+        const btnYes = document.getElementById('btnYes');
+        btnNo.style.left = (btnYes.offsetLeft + btnYes.offsetWidth + 20) + 'px';
+
+        // Fungsi supaya tombol "Enggak" kabur pas mau dipencet/di-hover
+        function kabur() {
+            const card = document.getElementById('card');
+            
+            // Area maksimal dalam card supaya tombol ga keluar jauh
+            const xMax = card.clientWidth - btnNo.clientWidth - 20;
+            const yMax = card.clientHeight - btnNo.clientHeight - 20;
+
+            const randomX = Math.floor(Math.random() * xMax);
+            const randomY = Math.floor(Math.random() * yMax);
+
+            btnNo.style.position = 'absolute';
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+        }
+
+        // Fungsi ketika tombol "Mau!" diklik
+        function terima() {
+            document.getElementById('question').style.display = 'none';
+            document.getElementById('btnGroup').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+
+            // Hujan Bunga Melimpah
+            for (let i = 0; i < 50; i++) {
+                createFlower();
+            }
+        }
+
+        // Fungsi membuat bunga berjatuhan di background
+        function createFlower() {
+            const flower = document.createElement('div');
+            const flowers = ['🌸', '🌹', '🌺', '💐', '🌷'];
+            flower.classList.add('flower');
+            flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+            
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.animationDuration = Math.random() * 3 + 2 + 's';
+            flower.style.opacity = Math.random();
+            
+            document.body.appendChild(flower);
+
+            setTimeout(() => {
+                flower.remove();
+            }, 5000);
+        }
+
+        // Buat bunga jatuh secara berkala dari awal
+        setInterval(createFlower, 300);
+    </script>
+</body>
+</html>
